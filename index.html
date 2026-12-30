@@ -660,6 +660,23 @@
 @media(max-width:850px){#actividad-investigadora .activity-figures{grid-template-columns:1fr;}#actividad-investigadora .activity-kpis{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:480px){#actividad-investigadora .activity-chart{padding:13px 10px;}#actividad-investigadora .activity-kpi{padding:12px 9px;}}
 
+
+/* Continuous-year time series, using the same filtered catalogue */
+#actividad-investigadora .activity-lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:14px;margin-bottom:14px;}
+#actividad-investigadora .activity-line-card{padding:16px 14px 8px;min-width:0;}
+#actividad-investigadora .activity-line-card .activity-line-summary{font-size:.84rem;font-weight:600;color:var(--heading);margin:7px 0;}
+#actividad-investigadora .activity-line-card svg{display:block;width:100%;height:auto;overflow:visible;}
+#actividad-investigadora .activity-line-card svg text{font-family:inherit;font-size:15px;fill:var(--text-muted);}
+#actividad-investigadora .activity-line-card .activity-point{transition:r .15s ease;}
+#actividad-investigadora .activity-line-card .activity-point:hover{r:5;}
+#actividad-investigadora .activity-line-table{margin:0 0 16px;font-size:.78rem;color:var(--text-muted);}
+#actividad-investigadora .activity-line-table summary{cursor:pointer;font-weight:600;color:var(--heading);}
+#actividad-investigadora .activity-line-table .table-scroll{max-height:230px;overflow:auto;margin-top:8px;}
+#actividad-investigadora .activity-line-table table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;}
+#actividad-investigadora .activity-line-table th,#actividad-investigadora .activity-line-table td{padding:6px 9px;border-bottom:1px solid var(--border);text-align:right;}
+#actividad-investigadora .activity-line-table th:first-child,#actividad-investigadora .activity-line-table td:first-child{text-align:left;}
+#actividad-investigadora .activity-line-table th{color:var(--heading);background:var(--surface-2);position:sticky;top:0;}
+
 </style>
 </head>
 <body>
@@ -888,6 +905,25 @@
           <label><span id="activity-type-label">Tipo de publicación</span><select id="activity-type"></select></label>
         </div>
         <div class="activity-kpis" id="activity-kpis" aria-live="polite"></div>
+
+        <div class="activity-lines">
+          <div class="activity-chart activity-line-card">
+            <h3 id="activity-trend-title">Evolución anual</h3>
+            <p id="activity-trend-desc"></p>
+            <p class="activity-line-summary" id="activity-trend-summary"></p>
+            <div id="activity-trend-chart"></div>
+          </div>
+          <div class="activity-chart activity-line-card">
+            <h3 id="activity-cumulative-title">Crecimiento acumulado</h3>
+            <p id="activity-cumulative-desc"></p>
+            <p class="activity-line-summary" id="activity-cumulative-summary"></p>
+            <div id="activity-cumulative-chart"></div>
+          </div>
+        </div>
+        <details class="activity-line-table">
+          <summary id="activity-line-data-label">Ver datos de las gráficas</summary>
+          <div class="table-scroll"><table id="activity-line-data"></table></div>
+        </details>
         <div class="activity-figures">
           <div class="activity-chart">
             <h3 id="activity-annual">Publicaciones por año</h3>
@@ -3443,11 +3479,53 @@ put("activity-period-label",t.period);put("activity-type-label",t.type);put("act
 function options(id,choices,selected){const s=$(id);for(const [v,label] of choices){const o=el("option","",label);o.value=v;s.append(o);}s.value=selected;}
 options("activity-period",[["all",t.all],["10",t.last10],["5",t.last5],["1",t.latest]],"all");
 options("activity-type",[["all",t.alltypes],["academic",t.academic],...t.kinds.map((k,i)=>[String(i),k])],"all");
+
+const lineLabels={"es":{"trend":"Evolución anual","trendDesc":"Número de publicaciones en cada año natural, incluidos los años sin registros.","cum":"Crecimiento acumulado","cumDesc":"Suma progresiva de publicaciones fechadas desde el inicio del periodo seleccionado.","data":"Ver datos de las gráficas","year":"Año","annual":"Anuales","total":"Acumuladas","peak":"Máximo anual","current":"Año actual","end":"Total acumulado"},"en":{"trend":"Annual trend","trendDesc":"Publications in each calendar year, including years with no records.","cum":"Cumulative growth","cumDesc":"Running total of dated publications since the start of the selected period.","data":"View chart data","year":"Year","annual":"Annual","total":"Cumulative","peak":"Highest annual output","current":"Current year","end":"Cumulative total"},"eu":{"trend":"Urteko bilakaera","trendDesc":"Urte natural bakoitzeko argitalpen kopurua, erregistrorik gabeko urteak barne.","cum":"Hazkunde metatua","cumDesc":"Datadun argitalpenen batura metatua, hautatutako aldiaren hasieratik.","data":"Ikusi grafikoen datuak","year":"Urtea","annual":"Urtekoak","total":"Metatuak","peak":"Urteko gehienekoa","current":"Aurten","end":"Guztira, metatuta"},"fr":{"trend":"Évolution annuelle","trendDesc":"Nombre de publications par année civile, y compris les années sans référence.","cum":"Croissance cumulée","cumDesc":"Cumul progressif des publications datées depuis le début de la période sélectionnée.","data":"Voir les données des graphiques","year":"Année","annual":"Annuelles","total":"Cumulées","peak":"Maximum annuel","current":"Année en cours","end":"Total cumulé"}};
+const lt=lineLabels[lang]||lineLabels.es;
+put("activity-trend-title",lt.trend);put("activity-trend-desc",lt.trendDesc);put("activity-cumulative-title",lt.cum);put("activity-cumulative-desc",lt.cumDesc);put("activity-line-data-label",lt.data);
+function seriesFor(byYear,start,end){
+ const totals=new Map(byYear.map(([y,ns])=>[y,ns.reduce((a,b)=>a+b,0)]));
+ let cumulative=0;const points=[];
+ for(let year=start;year<=end;year++){const annual=totals.get(year)||0;cumulative+=annual;points.push({year,annual,cumulative});}
+ return points;
+}
+function plotLine(target,points,key,title,color){
+ const root=$(target);root.replaceChildren();
+ const W=540,H=222,L=42,R=16,T=18,B=33,plotW=W-L-R,plotH=H-T-B;
+ const max=Math.max(1,...points.map(p=>p[key]));
+ const raw=max/4, pow=Math.pow(10,Math.floor(Math.log10(raw))), step=Math.max(1,Math.ceil([1,2,2.5,5,10].map(v=>v*pow).find(v=>v>=raw)));
+ const ceiling=Math.max(step,Math.ceil(max/step)*step);
+ const x=i=>L+(points.length===1?plotW/2:i/(points.length-1)*plotW), y=v=>T+plotH*(1-v/ceiling);
+ const ns="http://www.w3.org/2000/svg";
+ function node(tag,attrs={},txt){const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));if(txt!==undefined)el.textContent=txt;return el;}
+ const svg=node("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":title});
+ svg.append(node("title",{},title),node("desc",{},points.map(p=>p.year+": "+p[key]).join("; ")));
+ for(let val=0;val<=ceiling+step*.00001;val+=step){const Y=y(val);svg.append(node("line",{x1:L,y1:Y,x2:W-R,y2:Y,stroke:"var(--border)","stroke-width":1,"stroke-dasharray":val===0?"0":"3 4"}),node("text",{x:L-8,y:Y+4,"text-anchor":"end"},num(val)));}
+ const gap=Math.max(1,Math.ceil((points.length-1)/5));
+ points.forEach((p,i)=>{if(i===0||i===points.length-1||(i%gap===0&&points.length-1-i>=Math.max(1,gap/2))){svg.append(node("text",{x:x(i),y:H-11,"text-anchor":"middle"},p.year));}});
+ const coords=points.map((p,i)=>x(i).toFixed(2)+","+y(p[key]).toFixed(2)).join(" ");
+ if(points.length>1){
+ svg.append(node("polygon",{points:x(0)+","+y(0)+" "+coords+" "+x(points.length-1)+","+y(0),fill:color,opacity:.10}),node("polyline",{points:coords,fill:"none",stroke:color,"stroke-width":2.7,"stroke-linecap":"round","stroke-linejoin":"round"}));
+ }
+ points.forEach((p,i)=>{const dot=node("circle",{cx:x(i),cy:y(p[key]),r:points.length>15?2.1:3.4,fill:color,stroke:"white","stroke-width":.6,class:"activity-point"});dot.append(node("title",{},p.year+" · "+num(p[key])));svg.append(dot);});
+ root.append(svg);
+}
+function renderLines(s,start,end){
+ const points=seriesFor(s.byYear,start,end), last=points[points.length-1],peak=points.reduce((best,p)=>p.annual>best.annual?p:best,points[0]); 
+ put("activity-trend-summary",lt.peak+": "+num(peak.annual)+" ("+peak.year+") · "+lt.current+": "+num(last.annual));
+ put("activity-cumulative-summary",lt.end+": "+num(last.cumulative));
+ plotLine("activity-trend-chart",points,"annual",lt.trend,"#2e5866");plotLine("activity-cumulative-chart",points,"cumulative",lt.cum,"#8a6a2f");
+ const table=$("activity-line-data");table.replaceChildren();const head=el("thead"),tr=el("tr");
+ for(const name of [lt.year,lt.annual,lt.total]){const th=el("th","",name);th.scope="col";tr.append(th);}head.append(tr);const body=el("tbody");
+ for(const p of points){const tr=el("tr");tr.append(el("td","",String(p.year)),el("td","",num(p.annual)),el("td","",num(p.cumulative)));body.append(tr);}table.append(head,body);
+}
+
 let expanded=false;
 function render(){
  const allTime=$("activity-period").value==="all";
  const start=allTime?earliest:now-Number($("activity-period").value)+1;
  const s=calc(rows,start,now,$("activity-type").value,allTime,kinds);
+ renderLines(s,start,now);
  const kpis=$("activity-kpis");kpis.replaceChildren();
  function kpi(value,label,detail){const k=el("div","activity-kpi");k.append(el("strong","",value),el("span","",label));if(detail)k.append(el("span","",detail));kpis.append(k);}
  kpi(num(s.pub),t.pub);kpi(dec(s.mean),t.rate,t.peryear);kpi(num(s.shared),t.collab,s.eligible?percent(s.shared/s.eligible):"–");kpi(num(s.rank.length),t.people);
