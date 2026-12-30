@@ -692,6 +692,19 @@
 #actividad-investigadora .activity-language-row small{text-align:right;font-size:.79rem;color:var(--text-muted);font-variant-numeric:tabular-nums;}
 @media(max-width:500px){#actividad-investigadora .activity-language-layout{grid-template-columns:1fr;gap:10px;}#actividad-investigadora .activity-language-donut{max-width:145px;} }
 
+
+/* Academic supervision and selected teaching evidence */
+.bio-supervision{margin:28px 0 0;}
+.bio-supervision h3{margin:0 0 12px;color:var(--heading);font-size:1.13rem;}
+.bio-evidence-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.bio-evidence{min-width:0;background:var(--surface-2);border:1px solid var(--border);border-radius:11px;padding:14px 12px;}
+.bio-evidence strong{display:block;color:var(--heading);font-variant-numeric:tabular-nums;font-size:clamp(1.25rem,3vw,1.8rem);line-height:1.2;font-weight:650;}
+.bio-evidence span{display:block;font-size:.81rem;line-height:1.4;margin-top:5px;color:var(--text-muted);overflow-wrap:anywhere;}
+.teaching-eval-grid{margin-top:12px;grid-template-columns:repeat(2,minmax(0,1fr));}
+.teaching-evidence .evaluation-course{font-weight:600;color:var(--heading);margin-top:8px;font-size:.87rem;}
+@media(max-width:550px){.bio-evidence-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.bio-evidence{padding:10px 9px;}}
+@media(max-width:330px){.bio-evidence-grid{grid-template-columns:1fr;}}
+
 </style>
 </head>
 <body>
@@ -789,8 +802,9 @@
     <section id="bio">
       <p class="eyebrow">Bienvenida</p>
       <h2 class="title">Sobre mí</h2>
-      <p class="lead">Doctor en Educación, MBA-Executive y licenciado en Psicología y Pedagogía por la Universidad de Deusto. Profesor Titular en la Facultad de Educación y Deporte, donde imparte docencia en la Escuela de Doctorado y en los másteres de Recursos Humanos de Deusto Business School y de ICADE Business School (Universidad Pontificia Comillas, Madrid). <a class="text-link" href="#docencia">Ver programas de docencia</a>.</p>
-      <p class="lead">Formo parte del equipo de investigación «Liderazgo y Servicio(s) para la Generación de Valor Social» de la Universidad de Deusto. Mis líneas de trabajo giran en torno al liderazgo, la gestión de personas y el comportamiento organizacional, con especial interés en el relevo generacional, la inteligencia emocional y el bienestar docente. Colaboro habitualmente con medios de divulgación como The Conversation y el World Economic Forum.</p>
+      <p class="lead">Soy profesor titular de la Universidad de Deusto, doctor en Educación cum laude (2015), MBA Executive y licenciado en Psicología y Pedagogía. Desde el año 2000 combino la docencia universitaria, la investigación y la gestión académica, con más de 20 años de experiencia impartiendo clases en inglés. Mi especialidad es el comportamiento organizacional, el liderazgo, los recursos humanos y la formación de directivos. <a class="text-link" href="#docencia">Ver programas de docencia</a>.</p>
+      <p class="lead">Formo parte del equipo de investigación «Liderazgo y Servicio(s) para la Generación de Valor Social» de la Universidad de Deusto. Investigo el liderazgo y la influencia, la gestión del talento, la inteligencia emocional, el bienestar laboral y docente, la resiliencia, la toma de decisiones, el relevo generacional y la transferencia de conocimiento, así como el impacto humano de la inteligencia artificial y la transformación digital.</p>
+      <p class="lead">Mi experiencia de gestión incluye casi dos décadas al frente de estructuras de investigación, innovación y transferencia de conocimiento. Combino esta perspectiva con una intensa actividad de divulgación en The Conversation, World Economic Forum, Harvard Deusto Business Review y The European Business Review, entre otros medios.</p>
       <div class="highlight-box">
         <ul class="credential-list">
           <li>Profesor Titular de la Universidad de Deusto</li>
@@ -799,6 +813,10 @@
           <li>Fundador de la incubadora de empresas de base tecnológica DeustoKabi y director del programa de emprendizaje INGENIO</li>
           <li>Sexenio de investigación reconocido por la CNEAI (2015–2020)</li>
           <li>Acreditado como Profesor Agregado (UNIBASQ) y Profesor Contratado Doctor (ANECA)</li>
+          <li>Programa de Alta Dirección de Instituciones de Investigación, Innovación y Transferencia Tecnológica (PADIIT), IESE y Fundación Gadea (2018)</li>
+          <li>Director del Máster en Recursos Humanos de ESDEN Business School (2001–2008)</li>
+          <li>Fundador y director general de IPE, S.L. (1994–2001)</li>
+          <li>Exsecretario de la Junta de Investigación de Deusto y exmiembro de los consejos de Bizkaia:Talent y ACLIMA. Socio fundador de RedTransfer y AADIIT.</li>
         </ul>
       </div>
 
@@ -813,7 +831,7 @@
         </div>
         <div class="stat">
           <span class="stat-num">16</span>
-          <span class="stat-label">libros publicados</span>
+          <span class="stat-label">libros publicados o de próxima aparición</span>
         </div>
         <div class="stat">
           <span class="stat-num">34</span>
@@ -830,6 +848,14 @@
       </div>
       <p class="muted" style="margin-top:14px;">Más de 1.000 citas en Google Scholar</p>
 
+      <div class="bio-supervision">
+        <h3>Dirección académica y formación investigadora</h3>
+        <div class="bio-evidence-grid">
+          <div class="bio-evidence"><strong>4</strong><span>Tesis doctorales defendidas (2024–2026)</span></div>
+          <div class="bio-evidence"><strong>5</strong><span>Tesis doctorales en dirección (oct. 2026)</span></div>
+          <div class="bio-evidence"><strong>30+</strong><span>Trabajos de fin de grado y máster tutorizados</span></div>
+        </div>
+      </div>
       <div class="profile-hub" aria-labelledby="perfiles">
         <h3 id="perfiles">Perfiles y enlaces</h3>
         <p class="profile-intro">Accesos a mis perfiles de investigación, páginas institucionales y medios de divulgación.</p>
@@ -869,7 +895,7 @@
     <section id="docencia" aria-labelledby="docencia-titulo">
       <p class="eyebrow">Actividad académica</p>
       <h2 class="title" id="docencia-titulo">Docencia</h2>
-      <p class="lead" style="font-size:0.98rem;">Imparto clases de comportamiento organizacional, gestión emocional, liderazgo y desarrollo del talento en másteres y otros programas de formación.</p>
+      <p class="lead" style="font-size:0.98rem;">Imparto docencia en grados, másteres, Executive MBA y programas de formación de directivos, tanto en español como en inglés. Mi enfoque combina evidencia científica, casos reales, aprendizaje experiencial, trabajo en equipo y reflexión aplicada, en modalidades presenciales, híbridas y en línea.</p>
       <div class="teaching-group">
         <h3 class="teaching-group-title">Másteres y Executive MBA</h3>
         <ul class="teaching-grid">
@@ -878,6 +904,7 @@
             <p class="teaching-module">Organizational Behaviour</p>
             <p class="teaching-org">Deusto Business School</p>
           </li>
+          <li class="teaching-card"><h4 class="teaching-name">Executive MBA Online</h4><p class="teaching-module">Organizational Behaviour &amp; HR</p><p class="teaching-org">Deusto Business School</p></li>
           <li class="teaching-card">
             <h4 class="teaching-name">Máster Universitario en Recursos Humanos</h4>
             <p class="teaching-module">Gestión emocional</p>
@@ -907,6 +934,36 @@
             <p class="teaching-org">Jesuitas · Provincia de España</p>
           </li>
         </ul>
+      </div>
+      <div class="teaching-group">
+        <h3 class="teaching-group-title">Grados y Escuela de Doctorado</h3>
+        <ul class="teaching-grid">
+          <li class="teaching-card"><h4 class="teaching-name">Grados en Empresa y dobles titulaciones</h4><p class="teaching-module">Fundamentals of Organisational Behaviour</p><p class="teaching-org">Deusto Business School</p></li>
+          <li class="teaching-card"><h4 class="teaching-name">Grado en Psicología</h4><p class="teaching-module">Gestión de Recursos Humanos</p><p class="teaching-org">Universidad de Deusto</p></li>
+          <li class="teaching-card"><h4 class="teaching-name">Grado en Educación</h4><p class="teaching-module">School Organisation</p><p class="teaching-org">Universidad de Deusto</p></li>
+          <li class="teaching-card"><h4 class="teaching-name">Escuela de Doctorado</h4><p class="teaching-module">Gestión del tiempo y productividad · Propiedad intelectual e industrial</p><p class="teaching-org">Universidad de Deusto</p></li>
+        </ul>
+      </div>
+      <div class="teaching-group">
+        <h3 class="teaching-group-title">Docencia internacional</h3>
+        <ul class="teaching-grid">
+          <li class="teaching-card"><h4 class="teaching-name">Universidad Católica del Uruguay</h4><p class="teaching-module">Docencia invitada · 2025</p><p class="teaching-org">Montevideo, Uruguay</p></li>
+          <li class="teaching-card"><h4 class="teaching-name">Universidad Austral de Chile</h4><p class="teaching-module">Conferencia magistral y colaboración académica · 2024</p><p class="teaching-org">Valdivia, Chile</p></li>
+          <li class="teaching-card"><h4 class="teaching-name">Universidad Andrés Bello</h4><p class="teaching-module">Colaboración docente en línea · 2021</p><p class="teaching-org">Chile</p></li>
+          <li class="teaching-card"><h4 class="teaching-name">Bentley University</h4><p class="teaching-module">Estancia académica · 2010</p><p class="teaching-org">Massachusetts, USA</p></li>
+        </ul>
+      </div>
+      <div class="teaching-group" id="valoraciones-docentes">
+        <h3 class="teaching-group-title">Valoraciones docentes seleccionadas</h3>
+        <p class="profile-intro">Resultados de encuestas institucionales de estudiantes. Se mantienen las escalas originales.</p>
+        <div class="bio-evidence-grid teaching-eval-grid">
+          <div class="bio-evidence teaching-evidence"><strong>4,86/5</strong><span class="evaluation-course">Organisational Behaviour · Deusto</span><span>48 respuestas · 5 grupos · 2024–2025</span></div>
+          <div class="bio-evidence teaching-evidence"><strong>4,50/5</strong><span class="evaluation-course">Human Resource Management · Deusto</span><span>125 respuestas · 6 cursos · 2020–2026</span></div>
+          <div class="bio-evidence teaching-evidence"><strong>9,69/10</strong><span class="evaluation-course">Máster de RR. HH. · ICADE</span><span>70 respuestas · 3 promociones · 2019–2022</span></div>
+          <div class="bio-evidence teaching-evidence"><strong>9,45/10</strong><span class="evaluation-course">Master in Talent Management · Advantere</span><span>11 de 11 respuestas · 2024–2025</span></div>
+          <div class="bio-evidence teaching-evidence"><strong>4,89/5</strong><span class="evaluation-course">Executive MBA · Deusto Business School</span><span>Aplicación práctica al trabajo · 2024–2025</span></div>
+          <div class="bio-evidence teaching-evidence"><strong>4,97/5</strong><span class="evaluation-course">Leadership · Business Diplomacy</span><span>Valoración global de la asignatura · 2021–2022</span></div>
+        </div>
       </div>
     </section>
 
@@ -2711,6 +2768,40 @@
     if(siteLanguage==='es')return;
     document.documentElement.lang=siteLanguage;
     const translations=siteFrench ? {
+  "libros publicados o de próxima aparición": "livres publiés ou à paraître",
+  "Soy profesor titular de la Universidad de Deusto, doctor en Educación cum laude (2015), MBA Executive y licenciado en Psicología y Pedagogía. Desde el año 2000 combino la docencia universitaria, la investigación y la gestión académica, con más de 20 años de experiencia impartiendo clases en inglés. Mi especialidad es el comportamiento organizacional, el liderazgo, los recursos humanos y la formación de directivos.": "Je suis professeur titulaire à l’Université de Deusto, docteur en sciences de l’éducation (cum laude, 2015), titulaire d’un Executive MBA et diplômé en psychologie et en pédagogie. Depuis 2000, je conjugue enseignement universitaire, recherche et gestion académique, avec plus de 20 ans d’expérience dans l’enseignement en anglais. Je me spécialise dans le comportement organisationnel, le leadership, les ressources humaines et la formation des cadres.",
+  "Formo parte del equipo de investigación «Liderazgo y Servicio(s) para la Generación de Valor Social» de la Universidad de Deusto. Investigo el liderazgo y la influencia, la gestión del talento, la inteligencia emocional, el bienestar laboral y docente, la resiliencia, la toma de decisiones, el relevo generacional y la transferencia de conocimiento, así como el impacto humano de la inteligencia artificial y la transformación digital.": "Je fais partie de l’équipe de recherche « Liderazgo y Servicio(s) para la Generación de Valor Social » de l’Université de Deusto. Mes travaux portent sur le leadership et l’influence, la gestion des talents, l’intelligence émotionnelle, le bien-être au travail et dans l’enseignement, la résilience, la prise de décision, le renouvellement des générations et le transfert de connaissances, ainsi que l’impact humain de l’intelligence artificielle et de la transformation numérique.",
+  "Mi experiencia de gestión incluye casi dos décadas al frente de estructuras de investigación, innovación y transferencia de conocimiento. Combino esta perspectiva con una intensa actividad de divulgación en The Conversation, World Economic Forum, Harvard Deusto Business Review y The European Business Review, entre otros medios.": "Mon expérience de gestion comprend près de deux décennies à la direction de structures de recherche, d’innovation et de transfert de connaissances. Je conjugue cette perspective avec une activité soutenue de vulgarisation dans The Conversation, le Forum économique mondial, Harvard Deusto Business Review et The European Business Review, entre autres.",
+  "Programa de Alta Dirección de Instituciones de Investigación, Innovación y Transferencia Tecnológica (PADIIT), IESE y Fundación Gadea (2018)": "Programme de haute direction des organismes de recherche, d’innovation et de transfert de technologie (PADIIT), IESE et Fundación Gadea (2018)",
+  "Director del Máster en Recursos Humanos de ESDEN Business School (2001–2008)": "Directeur du master en ressources humaines d’ESDEN Business School (2001–2008)",
+  "Fundador y director general de IPE, S.L. (1994–2001)": "Fondateur et directeur général d’IPE, S.L. (1994–2001)",
+  "Exsecretario de la Junta de Investigación de Deusto y exmiembro de los consejos de Bizkaia:Talent y ACLIMA. Socio fundador de RedTransfer y AADIIT.": "Ancien secrétaire du Conseil de recherche de Deusto et ancien membre des conseils de Bizkaia:Talent et d’ACLIMA. Membre fondateur de RedTransfer et d’AADIIT.",
+  "Dirección académica y formación investigadora": "Direction académique et formation à la recherche",
+  "Tesis doctorales defendidas (2024–2026)": "Thèses de doctorat soutenues (2024–2026)",
+  "Tesis doctorales en dirección (oct. 2026)": "Thèses de doctorat en cours de direction (oct. 2026)",
+  "Trabajos de fin de grado y máster tutorizados": "Mémoires de licence et de master encadrés",
+  "Imparto docencia en grados, másteres, Executive MBA y programas de formación de directivos, tanto en español como en inglés. Mi enfoque combina evidencia científica, casos reales, aprendizaje experiencial, trabajo en equipo y reflexión aplicada, en modalidades presenciales, híbridas y en línea.": "J’enseigne en licence, en master, en Executive MBA et dans les programmes de formation des cadres, en espagnol et en anglais. Mon approche associe données scientifiques, cas réels, apprentissage expérientiel, travail en équipe et réflexion appliquée, en présentiel, en mode hybride et en ligne.",
+  "Grados y Escuela de Doctorado": "Licences et École doctorale",
+  "Grados en Empresa y dobles titulaciones": "Licences en gestion et doubles diplômes",
+  "Grado en Psicología": "Licence de psychologie",
+  "Gestión de Recursos Humanos": "Gestion des ressources humaines",
+  "Grado en Educación": "Licence en sciences de l’éducation",
+  "Escuela de Doctorado": "École doctorale",
+  "Gestión del tiempo y productividad · Propiedad intelectual e industrial": "Gestion du temps et productivité · Propriété intellectuelle et industrielle",
+  "Docencia internacional": "Enseignement international",
+  "Docencia invitada · 2025": "Enseignement sur invitation · 2025",
+  "Conferencia magistral y colaboración académica · 2024": "Conférence plénière et collaboration académique · 2024",
+  "Colaboración docente en línea · 2021": "Collaboration pédagogique en ligne · 2021",
+  "Estancia académica · 2010": "Séjour académique · 2010",
+  "Valoraciones docentes seleccionadas": "Évaluations pédagogiques sélectionnées",
+  "Resultados de encuestas institucionales de estudiantes. Se mantienen las escalas originales.": "Résultats d’enquêtes institutionnelles auprès des étudiants. Les échelles de notation d’origine sont conservées.",
+  "48 respuestas · 5 grupos · 2024–2025": "48 réponses · 5 groupes · 2024–2025",
+  "125 respuestas · 6 cursos · 2020–2026": "125 réponses · 6 années universitaires · 2020–2026",
+  "70 respuestas · 3 promociones · 2019–2022": "70 réponses · 3 promotions · 2019–2022",
+  "11 de 11 respuestas · 2024–2025": "11 réponses sur 11 · 2024–2025",
+  "Aplicación práctica al trabajo · 2024–2025": "Application pratique au travail · 2024–2025",
+  "Valoración global de la asignatura · 2021–2022": "Évaluation globale du cours · 2021–2022",
+  "Máster de RR. HH. · ICADE": "Master en ressources humaines · ICADE",
   "Los distintivos muestran el cuartil de la editorial en la clasificación general SPI 2022. El cálculo usa el número de posiciones de su lista, española o extranjera.": "Les pastilles indiquent le quartile de la maison d’édition dans le classement général SPI 2022. Le calcul tient compte du nombre de places dans la liste correspondante, espagnole ou étrangère.",
   "Sin clasificación SPI 2022": "Non classé dans le SPI 2022",
   "Saltar al contenido": "Aller au contenu",
@@ -2818,6 +2909,40 @@
   "Respuestas predefinidas. Las consultas no se envían ni se guardan.": "Les réponses sont prédéfinies. Les questions ne sont ni transmises ni enregistrées.",
   "¿Te ayudo?": "Besoin d’aide ?"
 } : siteBasque ? {
+  "libros publicados o de próxima aparición": "argitaratutako edo argitaratzear dauden liburuak",
+  "Soy profesor titular de la Universidad de Deusto, doctor en Educación cum laude (2015), MBA Executive y licenciado en Psicología y Pedagogía. Desde el año 2000 combino la docencia universitaria, la investigación y la gestión académica, con más de 20 años de experiencia impartiendo clases en inglés. Mi especialidad es el comportamiento organizacional, el liderazgo, los recursos humanos y la formación de directivos.": "Deustuko Unibertsitateko irakasle titularra naiz; Hezkuntzan doktorea (cum laude, 2015), Executive MBA tituluduna eta Psikologian eta Pedagogian lizentziaduna. 2000. urteaz geroztik, unibertsitateko irakaskuntza, ikerketa eta kudeaketa akademikoa uztartzen ditut, eta 20 urtetik gora daramatzat ingelesez eskolak ematen. Nire espezialitateak antolaketa-portaera, lidergoa, giza baliabideak eta zuzendarien prestakuntza dira.",
+  "Formo parte del equipo de investigación «Liderazgo y Servicio(s) para la Generación de Valor Social» de la Universidad de Deusto. Investigo el liderazgo y la influencia, la gestión del talento, la inteligencia emocional, el bienestar laboral y docente, la resiliencia, la toma de decisiones, el relevo generacional y la transferencia de conocimiento, así como el impacto humano de la inteligencia artificial y la transformación digital.": "Deustuko Unibertsitateko «Lidergoa eta zerbitzua(k) gizarte balioa sortzeko» ikertaldeko kidea naiz. Lidergoa eta eragina, talentuaren kudeaketa, adimen emozionala, langileen eta irakasleen ongizatea, erresilientzia, erabakiak hartzea, belaunaldi-erreleboa eta ezagutzaren transferentzia ikertzen ditut, baita adimen artifizialak eta eraldaketa digitalak pertsonengan duten eragina ere.",
+  "Mi experiencia de gestión incluye casi dos décadas al frente de estructuras de investigación, innovación y transferencia de conocimiento. Combino esta perspectiva con una intensa actividad de divulgación en The Conversation, World Economic Forum, Harvard Deusto Business Review y The European Business Review, entre otros medios.": "Nire kudeaketa-esperientziak ia bi hamarkada hartzen ditu ikerketa, berrikuntza eta ezagutzaren transferentziako egiturak zuzentzen. Ikuspegi hori dibulgazio-lanarekin uztartzen dut, besteak beste, The Conversation, World Economic Forum, Harvard Deusto Business Review eta The European Business Review hedabideetan.",
+  "Programa de Alta Dirección de Instituciones de Investigación, Innovación y Transferencia Tecnológica (PADIIT), IESE y Fundación Gadea (2018)": "Ikerketa, berrikuntza eta teknologia-transferentziako erakundeen goi-zuzendaritzako programa (PADIIT), IESE eta Fundación Gadea (2018)",
+  "Director del Máster en Recursos Humanos de ESDEN Business School (2001–2008)": "ESDEN Business Schooleko Giza Baliabideetako Masterraren zuzendaria (2001–2008)",
+  "Fundador y director general de IPE, S.L. (1994–2001)": "IPE, S.L. enpresaren sortzailea eta zuzendari nagusia (1994–2001)",
+  "Exsecretario de la Junta de Investigación de Deusto y exmiembro de los consejos de Bizkaia:Talent y ACLIMA. Socio fundador de RedTransfer y AADIIT.": "Deustuko Ikerketa Batzordeko idazkari ohia eta Bizkaia:Talent eta ACLIMAren zuzendaritza-organoetako kide ohia. RedTransfer eta AADIITko kide sortzailea.",
+  "Dirección académica y formación investigadora": "Zuzendaritza akademikoa eta ikerketa-prestakuntza",
+  "Tesis doctorales defendidas (2024–2026)": "Defendatutako doktorego-tesiak (2024–2026)",
+  "Tesis doctorales en dirección (oct. 2026)": "Zuzentzen ari naizen doktorego-tesiak (2026ko urria)",
+  "Trabajos de fin de grado y máster tutorizados": "Tutorizatutako gradu eta master amaierako lanak",
+  "Imparto docencia en grados, másteres, Executive MBA y programas de formación de directivos, tanto en español como en inglés. Mi enfoque combina evidencia científica, casos reales, aprendizaje experiencial, trabajo en equipo y reflexión aplicada, en modalidades presenciales, híbridas y en línea.": "Graduetan, masterretan, Executive MBA programetan eta zuzendarien prestakuntzan jarduten dut, gaztelaniaz zein ingelesez. Nire ikuspegiak ebidentzia zientifikoa, benetako kasuak, esperientzian oinarritutako ikaskuntza, talde-lana eta hausnarketa aplikatua uztartzen ditu, aurrez aurreko, modalitate hibridoetako eta lineako irakaskuntzan.",
+  "Grados y Escuela de Doctorado": "Graduak eta Doktoretza Eskola",
+  "Grados en Empresa y dobles titulaciones": "Enpresako graduak eta titulazio bikoitzak",
+  "Grado en Psicología": "Psikologiako gradua",
+  "Gestión de Recursos Humanos": "Giza baliabideen kudeaketa",
+  "Grado en Educación": "Hezkuntzako gradua",
+  "Escuela de Doctorado": "Doktoretza Eskola",
+  "Gestión del tiempo y productividad · Propiedad intelectual e industrial": "Denboraren kudeaketa eta produktibitatea · Jabetza intelektuala eta industriala",
+  "Docencia internacional": "Nazioarteko irakaskuntza",
+  "Docencia invitada · 2025": "Irakasle gonbidatua · 2025",
+  "Conferencia magistral y colaboración académica · 2024": "Hitzaldi nagusia eta lankidetza akademikoa · 2024",
+  "Colaboración docente en línea · 2021": "Lineako irakaskuntza-lankidetza · 2021",
+  "Estancia académica · 2010": "Egonaldi akademikoa · 2010",
+  "Valoraciones docentes seleccionadas": "Irakaskuntzaren ebaluazioetako emaitza hautatuak",
+  "Resultados de encuestas institucionales de estudiantes. Se mantienen las escalas originales.": "Ikasleen inkesta instituzionaletako emaitzak. Jatorrizko puntuazio-eskalak mantendu dira.",
+  "48 respuestas · 5 grupos · 2024–2025": "48 erantzun · 5 talde · 2024–2025",
+  "125 respuestas · 6 cursos · 2020–2026": "125 erantzun · 6 ikasturte · 2020–2026",
+  "70 respuestas · 3 promociones · 2019–2022": "70 erantzun · 3 ikasle-talde · 2019–2022",
+  "11 de 11 respuestas · 2024–2025": "11tik 11 erantzun · 2024–2025",
+  "Aplicación práctica al trabajo · 2024–2025": "Laneko aplikazio praktikoa · 2024–2025",
+  "Valoración global de la asignatura · 2021–2022": "Irakasgaiaren balorazio orokorra · 2021–2022",
+  "Máster de RR. HH. · ICADE": "Giza Baliabideetako Masterra · ICADE",
   "Los distintivos muestran el cuartil de la editorial en la clasificación general SPI 2022. El cálculo usa el número de posiciones de su lista, española o extranjera.": "Bereizgarriek argitaletxearen kuartila erakusten dute SPI 2022ko sailkapen orokorrean. Kuartila kalkulatzeko, dagokion zerrendako postu kopurua hartzen da kontuan, Espainiako argitaletxeena edo atzerrikoena.",
   "Sin clasificación SPI 2022": "SPI 2022ko sailkapenean ageri ez dena",
   "Saltar al contenido": "Joan edukira",
@@ -2925,6 +3050,46 @@
   "Respuestas predefinidas. Las consultas no se envían ni se guardan.": "Erantzunak aurrez zehaztuta daude. Galderak ez dira bidaltzen edo gordetzen.",
   "¿Te ayudo?": "Laguntzarik behar?"
 } : {
+  "libros publicados o de próxima aparición": "published or forthcoming books",
+  "Soy profesor titular de la Universidad de Deusto, doctor en Educación cum laude (2015), MBA Executive y licenciado en Psicología y Pedagogía. Desde el año 2000 combino la docencia universitaria, la investigación y la gestión académica, con más de 20 años de experiencia impartiendo clases en inglés. Mi especialidad es el comportamiento organizacional, el liderazgo, los recursos humanos y la formación de directivos.": "I am an Associate Professor at the University of Deusto, with a PhD in Education cum laude (2015), an Executive MBA and degrees in Psychology and Pedagogy. Since 2000 I have combined university teaching, research and academic management, with over 20 years of experience teaching in English. I specialise in organisational behaviour, leadership, human resources and executive education.",
+  "Formo parte del equipo de investigación «Liderazgo y Servicio(s) para la Generación de Valor Social» de la Universidad de Deusto. Investigo el liderazgo y la influencia, la gestión del talento, la inteligencia emocional, el bienestar laboral y docente, la resiliencia, la toma de decisiones, el relevo generacional y la transferencia de conocimiento, así como el impacto humano de la inteligencia artificial y la transformación digital.": "I am a member of the ‘Leadership and Service(s) for the Generation of Social Value’ research team at the University of Deusto. My research examines leadership and influence, talent management, emotional intelligence, workplace and teacher well-being, resilience, decision-making, generational transitions and knowledge transfer, as well as the human impact of artificial intelligence and digital transformation.",
+  "Mi experiencia de gestión incluye casi dos décadas al frente de estructuras de investigación, innovación y transferencia de conocimiento. Combino esta perspectiva con una intensa actividad de divulgación en The Conversation, World Economic Forum, Harvard Deusto Business Review y The European Business Review, entre otros medios.": "My management experience includes nearly two decades leading research, innovation and knowledge-transfer structures. I combine this perspective with active public scholarship in The Conversation, the World Economic Forum, Harvard Deusto Business Review and The European Business Review, among other outlets.",
+  "Programa de Alta Dirección de Instituciones de Investigación, Innovación y Transferencia Tecnológica (PADIIT), IESE y Fundación Gadea (2018)": "Senior Management Programme for Research, Innovation and Technology Transfer Institutions (PADIIT), IESE and Fundación Gadea (2018)",
+  "Director del Máster en Recursos Humanos de ESDEN Business School (2001–2008)": "Director of the Master in Human Resources at ESDEN Business School (2001–2008)",
+  "Fundador y director general de IPE, S.L. (1994–2001)": "Founder and General Manager of IPE, S.L. (1994–2001)",
+  "Exsecretario de la Junta de Investigación de Deusto y exmiembro de los consejos de Bizkaia:Talent y ACLIMA. Socio fundador de RedTransfer y AADIIT.": "Former Secretary of Deusto’s Research Board and former board member of Bizkaia:Talent and ACLIMA. Founding member of RedTransfer and AADIIT.",
+  "Dirección académica y formación investigadora": "Academic supervision and research training",
+  "Tesis doctorales defendidas (2024–2026)": "Doctoral theses defended (2024–2026)",
+  "Tesis doctorales en dirección (oct. 2026)": "Doctoral theses under supervision (Oct. 2026)",
+  "Trabajos de fin de grado y máster tutorizados": "Undergraduate and master’s final projects supervised",
+  "Imparto docencia en grados, másteres, Executive MBA y programas de formación de directivos, tanto en español como en inglés. Mi enfoque combina evidencia científica, casos reales, aprendizaje experiencial, trabajo en equipo y reflexión aplicada, en modalidades presenciales, híbridas y en línea.": "I teach undergraduate, master’s, Executive MBA and executive education courses in Spanish and English. My approach combines evidence-based frameworks, real cases, experiential learning, teamwork and applied reflection across face-to-face, blended and online formats.",
+  "Grados y Escuela de Doctorado": "Undergraduate and Doctoral School",
+  "Grados en Empresa y dobles titulaciones": "Business degrees and double degrees",
+  "Grado en Psicología": "Psychology degree",
+  "Gestión de Recursos Humanos": "Human Resource Management",
+  "Grado en Educación": "Education degree",
+  "Escuela de Doctorado": "Doctoral School",
+  "Gestión del tiempo y productividad · Propiedad intelectual e industrial": "Time management and productivity · Intellectual and industrial property",
+  "Docencia internacional": "International teaching",
+  "Docencia invitada · 2025": "Invited teaching · 2025",
+  "Conferencia magistral y colaboración académica · 2024": "Keynote and academic collaboration · 2024",
+  "Colaboración docente en línea · 2021": "Online teaching collaboration · 2021",
+  "Estancia académica · 2010": "Academic visit · 2010",
+  "Valoraciones docentes seleccionadas": "Selected teaching evaluations",
+  "Resultados de encuestas institucionales de estudiantes. Se mantienen las escalas originales.": "Results from institutional student surveys. Original rating scales are retained.",
+  "48 respuestas · 5 grupos · 2024–2025": "48 responses · 5 groups · 2024–2025",
+  "125 respuestas · 6 cursos · 2020–2026": "125 responses · 6 academic years · 2020–2026",
+  "70 respuestas · 3 promociones · 2019–2022": "70 responses · 3 cohorts · 2019–2022",
+  "11 de 11 respuestas · 2024–2025": "11 of 11 responses · 2024–2025",
+  "Aplicación práctica al trabajo · 2024–2025": "Practical application to work · 2024–2025",
+  "Valoración global de la asignatura · 2021–2022": "Overall course rating · 2021–2022",
+  "Máster de RR. HH. · ICADE": "Master in HR · ICADE",
+  "4,86/5": "4.86/5",
+  "4,50/5": "4.50/5",
+  "9,69/10": "9.69/10",
+  "9,45/10": "9.45/10",
+  "4,89/5": "4.89/5",
+  "4,97/5": "4.97/5",
   "Los distintivos muestran el cuartil de la editorial en la clasificación general SPI 2022. El cálculo usa el número de posiciones de su lista, española o extranjera.": "Badges show the publisher’s quartile in the 2022 SPI general ranking. Quartiles are calculated using the number of ranks in the Spanish or international list, as applicable.",
   "Sin clasificación SPI 2022": "Unranked in SPI 2022",
   "Saltar al contenido": "Skip to content",
