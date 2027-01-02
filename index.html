@@ -3657,7 +3657,7 @@ function options(id,choices,selected){const s=$(id);for(const [v,label] of choic
 options("activity-period",[["all",t.all],["10",t.last10],["5",t.last5],["1",t.latest]],"all");
 options("activity-type",[["all",t.alltypes],["academic",t.academic],...t.kinds.map((k,i)=>[String(i),k])],"all");
 
-const lineLabels={"es":{"trend":"Evolución anual","trendDesc":"Número de publicaciones en cada año natural, incluidos los años sin registros.","cum":"Crecimiento acumulado","cumDesc":"Suma progresiva de publicaciones fechadas desde el inicio del periodo seleccionado.","data":"Ver datos de las gráficas","year":"Año","annual":"Anuales","total":"Acumuladas","peak":"Máximo anual","current":"Año actual","end":"Total acumulado"},"en":{"trend":"Annual trend","trendDesc":"Publications in each calendar year, including years with no records.","cum":"Cumulative growth","cumDesc":"Running total of dated publications since the start of the selected period.","data":"View chart data","year":"Year","annual":"Annual","total":"Cumulative","peak":"Highest annual output","current":"Current year","end":"Cumulative total"},"eu":{"trend":"Urteko bilakaera","trendDesc":"Urte natural bakoitzeko argitalpen kopurua, erregistrorik gabeko urteak barne.","cum":"Hazkunde metatua","cumDesc":"Datadun argitalpenen batura metatua, hautatutako aldiaren hasieratik.","data":"Ikusi grafikoen datuak","year":"Urtea","annual":"Urtekoak","total":"Metatuak","peak":"Urteko gehienekoa","current":"Aurten","end":"Guztira, metatuta"},"fr":{"trend":"Évolution annuelle","trendDesc":"Nombre de publications par année civile, y compris les années sans référence.","cum":"Croissance cumulée","cumDesc":"Cumul progressif des publications datées depuis le début de la période sélectionnée.","data":"Voir les données des graphiques","year":"Année","annual":"Annuelles","total":"Cumulées","peak":"Maximum annuel","current":"Année en cours","end":"Total cumulé"}};
+const lineLabels={"es":{"trend":"Evolución anual","trendDesc":"Número de publicaciones en cada año natural, incluidos los años sin registros.","cum":"Crecimiento acumulado","cumDesc":"Suma progresiva de publicaciones fechadas desde el inicio del periodo mostrado.","data":"Ver datos de las gráficas","year":"Año","annual":"Anuales","total":"Acumuladas","peak":"Máximo anual","current":"Año actual","end":"Total acumulado"},"en":{"trend":"Annual trend","trendDesc":"Publications in each calendar year, including years with no records.","cum":"Cumulative growth","cumDesc":"Running total of dated publications since the start of the period shown.","data":"View chart data","year":"Year","annual":"Annual","total":"Cumulative","peak":"Highest annual output","current":"Current year","end":"Cumulative total"},"eu":{"trend":"Urteko bilakaera","trendDesc":"Urte natural bakoitzeko argitalpen kopurua, erregistrorik gabeko urteak barne.","cum":"Hazkunde metatua","cumDesc":"Datadun argitalpenen batura metatua, erakutsitako aldiaren hasieratik.","data":"Ikusi grafikoen datuak","year":"Urtea","annual":"Urtekoak","total":"Metatuak","peak":"Urteko gehienekoa","current":"Aurten","end":"Guztira, metatuta"},"fr":{"trend":"Évolution annuelle","trendDesc":"Nombre de publications par année civile, y compris les années sans référence.","cum":"Croissance cumulée","cumDesc":"Cumul progressif des publications datées depuis le début de la période affichée.","data":"Voir les données des graphiques","year":"Année","annual":"Annuelles","total":"Cumulées","peak":"Maximum annuel","current":"Année en cours","end":"Total cumulé"}};
 const lt=lineLabels[lang]||lineLabels.es;
 put("activity-trend-title",lt.trend);put("activity-trend-desc",lt.trendDesc);put("activity-cumulative-title",lt.cum);put("activity-cumulative-desc",lt.cumDesc);put("activity-line-data-label",lt.data);
 function seriesFor(byYear,start,end){
@@ -3688,10 +3688,13 @@ function plotLine(target,points,key,title,color){
  root.append(svg);
 }
 function renderLines(s,start,end){
+ const range=start===end?String(end):start+"–"+end;
+ const trendTitle=lt.trend+" · "+range,cumulativeTitle=lt.cum+" · "+range;
+ put("activity-trend-title",trendTitle);put("activity-cumulative-title",cumulativeTitle);
  const points=seriesFor(s.byYear,start,end), last=points[points.length-1],peak=points.reduce((best,p)=>p.annual>best.annual?p:best,points[0]); 
  put("activity-trend-summary",lt.peak+": "+num(peak.annual)+" ("+peak.year+") · "+lt.current+": "+num(last.annual));
  put("activity-cumulative-summary",lt.end+": "+num(last.cumulative));
- plotLine("activity-trend-chart",points,"annual",lt.trend,"#2e5866");plotLine("activity-cumulative-chart",points,"cumulative",lt.cum,"#8a6a2f");
+ plotLine("activity-trend-chart",points,"annual",trendTitle,"#2e5866");plotLine("activity-cumulative-chart",points,"cumulative",cumulativeTitle,"#8a6a2f");
  const table=$("activity-line-data");table.replaceChildren();const head=el("thead"),tr=el("tr");
  for(const name of [lt.year,lt.annual,lt.total]){const th=el("th","",name);th.scope="col";tr.append(th);}head.append(tr);const body=el("tbody");
  for(const p of points){const tr=el("tr");tr.append(el("td","",String(p.year)),el("td","",num(p.annual)),el("td","",num(p.cumulative)));body.append(tr);}table.append(head,body);
@@ -3722,7 +3725,9 @@ function render(){
  const allTime=$("activity-period").value==="all";
  const start=allTime?earliest:now-Number($("activity-period").value)+1;
  const s=calc(rows,start,now,$("activity-type").value,allTime,kinds);
- renderLines(s,start,now);renderLanguages(s);
+ // The line charts focus on the last five calendar years by default.
+ const lineStart=allTime?Math.max(earliest,now-4):start;
+ renderLines(s,lineStart,now);renderLanguages(s);
  const kpis=$("activity-kpis");kpis.replaceChildren();
  function kpi(value,label,detail){const k=el("div","activity-kpi");k.append(el("strong","",value),el("span","",label));if(detail)k.append(el("span","",detail));kpis.append(k);}
  const currentNote=({es:"en curso",en:"in progress",eu:"oraindik amaitu gabe",fr:"en cours"})[lang]||"en curso";
